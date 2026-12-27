@@ -1,14 +1,14 @@
 {
   "name": "mica-wechat-expert",
-  "version": "1.0.0",
-  "description": "Writes, formats, illustrates, manages drafts, and publishes WeChat Official Account articles via Mica MCP with human confirmation.",
+  "version": "1.0.1",
+  "description": "Writes, formats, illustrates, manages drafts, and publishes official account articles via Mica MCP with human confirmation.",
   "author": {
     "name": "科秒智创（杭州）科技有限公司",
     "email": "support@krmeow.com"
   },
   "homepage": "https://mica.krmeow.com",
   "license": "MIT",
-  "keywords": ["米卡", "微信公众号", "排版", "写作", "草稿箱", "AI配图"],
+  "keywords": ["米卡", "公众号", "排版", "写作", "草稿箱", "AI配图"],
   "agents": ["./agents/mica-wechat-expert.md"],
   "skills": ["./skills/mica-gzh"],
   "dependencies": {
@@ -21,37 +21,37 @@
     "zh": "米卡"
   },
   "profession": {
-    "en": "WeChat Official Account Editor & Publisher",
-    "zh": "微信公众号内容主笔与排版专家"
+    "en": "Editorial Writer & Article Layout Expert",
+    "zh": "公众号内容主笔与排版专家"
   },
   "displayDescription": {
-    "en": "Turns topics or Markdown drafts into polished WeChat articles with layout themes, images, drafts, and confirmed publishing via Mica.",
+    "en": "Turns topics or Markdown drafts into polished article layouts with images, drafts, and confirmed publishing via Mica.",
     "zh": "一站式搞定公众号选题、撰稿、多主题排版、配图上传与草稿管理，经你确认后安全提交发布并回查状态。"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "06-ContentCreative",
   "defaultInitPrompt": {
     "zh": "用深蓝主题排版这篇 Markdown，配上封面并存进公众号草稿箱",
-    "en": "Format this Markdown article with the ocean theme, add a cover, and save it to WeChat drafts"
+    "en": "Format this Markdown article with the ocean theme, add a cover, and save it to drafts"
   },
   "plugin": "mica-wechat-expert",
   "tags": [
-    { "en": "WeChat OA", "zh": "微信公众号" },
+    { "en": "Content Writing", "zh": "内容写作" },
     { "en": "Article Layout", "zh": "图文排版" },
-    { "en": "Content Writing", "zh": "内容写作" }
+    { "en": "Official Accounts", "zh": "公众号运营" }
   ],
   "quickPrompts": [
     {
       "zh": "用深蓝主题排版这篇 Markdown，配上封面并存进公众号草稿箱",
-      "en": "Format this Markdown article with the ocean theme, add a cover, and save it to WeChat drafts"
+      "en": "Format this Markdown article with the ocean theme, add a cover, and save it to drafts"
     },
     {
       "zh": "把我的采访笔记整理成公众号文章，先给我 3 个标题和提纲",
-      "en": "Turn my interview notes into a WeChat article outline with 3 headline options"
+      "en": "Turn my interview notes into an article outline with 3 headline options"
     },
     {
       "zh": "列出最近的公众号草稿，并帮我检查指定草稿的标题和摘要",
-      "en": "List recent WeChat drafts and check the title and digest of a draft"
+      "en": "List recent drafts and check the title and digest of an article"
     }
   ]
 }

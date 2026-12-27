@@ -9,8 +9,8 @@
           "en": "Mica"
         },
         "description": {
-          "zh": "连接后可通过 OAuth 安全管理你的微信公众号：传图、AI 生图、排版建草稿、发布并回查状态。",
-          "en": "Securely manage your WeChat Official Accounts via OAuth: image upload, AI image generation, themed drafts, publishing, and status tracking."
+          "zh": "连接后可通过 OAuth 安全管理你的公众号图文：传图、AI 生图、排版建草稿、发布并回查状态。",
+          "en": "Securely manage your official account articles via OAuth: image upload, AI image generation, themed drafts, publishing, and status tracking."
         },
         "icon": "./avatars/mcp-icon.svg",
         "auth": {
