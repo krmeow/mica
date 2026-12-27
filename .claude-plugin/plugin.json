@@ -1,0 +1,12 @@
+{
+  "name": "mica-gzh",
+  "version": "1.0.2",
+  "description": "用米卡（Mica）把文章发进微信公众号：接入、写作、排版、传图、AI 生图、建草稿、确认后发布并回查状态一条流水线，附原稿/HTML 预检脚本与排查手册。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com",
+  "author": {
+    "name": "科秒智创（杭州）科技有限公司",
+    "url": "https://mica.krmeow.com"
+  },
+  "homepage": "https://mica.krmeow.com",
+  "repository": "https://github.com/krmeow/mica",
+  "license": "MIT"
+}
