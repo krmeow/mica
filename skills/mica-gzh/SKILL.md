@@ -4,7 +4,7 @@ description: 用米卡（Mica）把文章发进微信公众号的完整流程：
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: https://mica.krmeow.com
 ---
 
