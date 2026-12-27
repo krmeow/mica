@@ -1,6 +1,6 @@
 {
   "name": "krmeow-mica-skill",
-  "interface": { "displayName": "Mica by Kemiao Zhichuang" },
+  "interface": { "displayName": "Mica by krmeow.com" },
   "plugins": [
     {
       "name": "mica",
