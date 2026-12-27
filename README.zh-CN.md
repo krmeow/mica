@@ -1,4 +1,4 @@
-# Mica Skill（米卡官方公众号技能）
+# Mica（米卡官方公众号技能与插件）
 
 [米卡（Mica）](https://mica.krmeow.com) 官方微信公众号写作、排版、传图、AI 生图、草稿与发布 Skill 及多平台分发仓库，由 **科秒智创（杭州）科技有限公司** 维护。
 
@@ -7,26 +7,26 @@
 ### 通用 CLI（Claude Code、Codex、Cursor 等）
 
 ```bash
-npx skills add krmeow/mica-skill --skill mica-gzh
+npx skills add krmeow/mica --skill mica-gzh
 ```
 
 加 `-g` 可全局安装。
 
 ### Codex / ChatGPT 桌面端插件市场（推荐，一键安装）
 
-在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica-skill`，添加后一键安装 **米卡 Mica**；或用 CLI：
+在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica`，添加后一键安装 **米卡 Mica**；或用 CLI：
 
 ```bash
-codex plugin marketplace add krmeow/mica-skill
-codex plugin add mica@krmeow-mica-skill
+codex plugin marketplace add krmeow/mica
+codex plugin add mica@krmeow-mica
 codex mcp login mica --scopes mcp
 ```
 
 ### Claude Code 插件市场
 
 ```bash
-/plugin marketplace add krmeow/mica-skill
-/plugin install mica-gzh@krmeow-mica-skill
+/plugin marketplace add krmeow/mica
+/plugin install mica-gzh@krmeow-mica
 ```
 
 ### 各平台分发包
@@ -39,7 +39,7 @@ codex mcp login mica --scopes mcp
 ## 目录结构
 
 ```text
-mica-skill/
+mica/
 ├── .claude-plugin/
 │   └── marketplace.json            # Claude Code 插件市场清单
 ├── skills/

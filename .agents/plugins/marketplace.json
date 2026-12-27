@@ -1,5 +1,5 @@
 {
-  "name": "krmeow-mica-skill",
+  "name": "krmeow-mica",
   "interface": { "displayName": "Mica by krmeow.com" },
   "plugins": [
     {

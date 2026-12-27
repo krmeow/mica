@@ -14,7 +14,7 @@ uv run distributions/workbuddy/mica-skill/build.py
 
 ## GitHub Actions
 
-向 `main` 推送共享技能、本目录或对应工作流的变更时，[Build WorkBuddy Mica Skill](https://github.com/krmeow/mica-skill/actions/workflows/workbuddy-mica-skill.yml) 自动打包。也可点击 **Run workflow** 手动构建。下载 `mica-workbuddy-skill` 构建产物，解开外层归档后，内层 ZIP 可用于 WorkBuddy 提审。
+向 `main` 推送共享技能、本目录或对应工作流的变更时，[Build WorkBuddy Mica Skill](https://github.com/krmeow/mica/actions/workflows/workbuddy-mica-skill.yml) 自动打包。也可点击 **Run workflow** 手动构建。下载 `mica-workbuddy-skill` 构建产物，解开外层归档后，内层 ZIP 可用于 WorkBuddy 提审。
 
 需要发布 GitHub Release 时，先更新并提交 `skills/mica-gzh/SKILL.md` 的 `metadata.version`，再推送匹配的 `workbuddy-mica-skill-v<version>` 标签。标签与包版本不一致时会拒绝发布。
 

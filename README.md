@@ -1,4 +1,4 @@
-# Mica Skill
+# Mica
 
 Official WeChat Official Account publishing skill and multi-platform distribution bundles for [米卡 (Mica)](https://mica.krmeow.com), maintained by **科秒智创（杭州）科技有限公司**.
 
@@ -9,32 +9,32 @@ Official WeChat Official Account publishing skill and multi-platform distributio
 ### skills CLI (Claude Code, Codex, Cursor, etc.)
 
 ```bash
-npx skills add krmeow/mica-skill --skill mica-gzh
+npx skills add krmeow/mica --skill mica-gzh
 ```
 
 Add `-g` to install globally.
 
 ### Codex / ChatGPT Desktop Plugin Marketplace (1-click)
 
-Add marketplace `krmeow/mica-skill`, then install **米卡 Mica**:
+Add marketplace `krmeow/mica`, then install **米卡 Mica**:
 
 ```bash
-codex plugin marketplace add krmeow/mica-skill
-codex plugin add mica@krmeow-mica-skill
+codex plugin marketplace add krmeow/mica
+codex plugin add mica@krmeow-mica
 codex mcp login mica --scopes mcp
 ```
 
 ### Claude Code Plugin Marketplace
 
 ```bash
-/plugin marketplace add krmeow/mica-skill
-/plugin install mica-gzh@krmeow-mica-skill
+/plugin marketplace add krmeow/mica
+/plugin install mica-gzh@krmeow-mica
 ```
 
 ## Layout
 
 ```text
-mica-skill/
+mica/
 ├── .claude-plugin/
 │   └── marketplace.json            # Claude Code plugin marketplace manifest
 ├── skills/

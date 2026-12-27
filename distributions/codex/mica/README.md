@@ -4,14 +4,14 @@
 
 ## 安装
 
-从 [GitHub Actions](https://github.com/krmeow/mica-skill/actions/workflows/codex-mica.yml) 下载 `mica-codex-plugin` 构建产物，解开外层归档。若客户端提供「上传插件压缩包」，选择内层 `mica-codex-plugin-v<version>.zip`。从 GitHub Release 下载时直接使用插件 ZIP。
+从 [GitHub Actions](https://github.com/krmeow/mica/actions/workflows/codex-mica.yml) 下载 `mica-codex-plugin` 构建产物，解开外层归档。若客户端提供「上传插件压缩包」，选择内层 `mica-codex-plugin-v<version>.zip`。从 GitHub Release 下载时直接使用插件 ZIP。
 
 也可以从源码安装。在仓库根目录运行以下命令，需要 Git、uv 和支持插件的 Codex CLI。
 
 ```bash
 uv run distributions/codex/mica/build.py
 codex plugin marketplace add "$PWD/dist/codex"
-codex plugin add mica@krmeow-mica-skill
+codex plugin add mica@krmeow-mica
 codex mcp login mica --scopes mcp
 ```
 

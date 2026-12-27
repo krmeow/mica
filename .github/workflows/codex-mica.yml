@@ -45,7 +45,7 @@ jobs:
           mkdir -p "$CODEX_HOME"
           codex_cli() { npx --yes @openai/codex@0.180.0 "$@"; }
           codex_cli plugin marketplace add "$PWD"
-          codex_cli plugin add mica@krmeow-mica-skill --json > "$RUNNER_TEMP/install.json"
+          codex_cli plugin add mica@krmeow-mica --json > "$RUNNER_TEMP/install.json"
           installed="$(jq -er .installedPath "$RUNNER_TEMP/install.json")"
           test -s "$installed/skills/mica-gzh/SKILL.md"
           codex_cli mcp list --json | jq -e 'any(.[]; .name == "mica" and .enabled
