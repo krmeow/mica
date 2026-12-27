@@ -109,9 +109,8 @@ def sync_tree(src, dst):
 def check_repo_sync(expected_files):
     repo_plugin = ROOT / "plugins/mica"
     repo_catalog = ROOT / ".agents/plugins/marketplace.json"
-    expected_catalog = (HERE / "marketplace.json").read_bytes()
-    if not repo_catalog.is_file() or repo_catalog.read_bytes() != expected_catalog:
-        raise ValueError(".agents/plugins/marketplace.json is out of sync; run with --sync-repo")
+    if not repo_catalog.is_file():
+        raise ValueError(".agents/plugins/marketplace.json is missing")
     if not repo_plugin.is_dir():
         raise ValueError("plugins/mica is missing; run with --sync-repo")
     actual = {
@@ -150,16 +149,16 @@ def build(sync_repo=False, verify_repo=False):
             if plugin.exists():
                 plugin.rename(Path(tmp) / "old-plugin")
             package.extractall(plugin)
+        repo_catalog = ROOT / ".agents/plugins/marketplace.json"
+        if not repo_catalog.is_file():
+            raise ValueError(".agents/plugins/marketplace.json is missing")
         catalog = MARKET / ".agents/plugins/marketplace.json"
         catalog.parent.mkdir(parents=True, exist_ok=True)
-        catalog.write_bytes((HERE / "marketplace.json").read_bytes())
+        catalog.write_bytes(repo_catalog.read_bytes())
         archive.replace(output)
     if sync_repo:
         sync_tree(MARKET / "plugins/mica", ROOT / "plugins/mica")
-        repo_catalog = ROOT / ".agents/plugins/marketplace.json"
-        repo_catalog.parent.mkdir(parents=True, exist_ok=True)
-        repo_catalog.write_bytes((HERE / "marketplace.json").read_bytes())
-        print(f"Synced repo marketplace at {ROOT / '.agents/plugins/marketplace.json'} and {ROOT / 'plugins/mica'}")
+        print(f"Synced repo plugin at {ROOT / 'plugins/mica'}")
     if verify_repo:
         check_repo_sync(files)
         print("Verified repo marketplace is in sync")
