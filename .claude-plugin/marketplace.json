@@ -1,0 +1,22 @@
+{
+  "name": "krmeow-mica-skill",
+  "owner": {
+    "name": "科秒智创（杭州）科技有限公司",
+    "url": "https://mica.krmeow.com"
+  },
+  "metadata": {
+    "description": "米卡（Mica）官方微信公众号 Skill 与多平台插件市场",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "mica-gzh",
+      "description": "用米卡（Mica）把文章发进微信公众号：接入、写作、排版、传图、AI 生图、建草稿、确认后发布并回查状态一条流水线，附原稿/HTML 预检脚本与排查手册。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mica-gzh"
+      ]
+    }
+  ]
+}
