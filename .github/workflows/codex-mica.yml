@@ -6,6 +6,8 @@ on:
     paths:
       - "skills/mica-gzh/**"
       - "distributions/codex/mica/**"
+      - ".agents/plugins/marketplace.json"
+      - "plugins/mica/**"
       - ".github/workflows/codex-mica.yml"
       - "LICENSE"
   push:
@@ -14,6 +16,8 @@ on:
     paths:
       - "skills/mica-gzh/**"
       - "distributions/codex/mica/**"
+      - ".agents/plugins/marketplace.json"
+      - "plugins/mica/**"
       - ".github/workflows/codex-mica.yml"
       - "LICENSE"
   workflow_dispatch:
@@ -32,15 +36,15 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
-      - name: Build plugin and local marketplace
-        run: uv run distributions/codex/mica/build.py
+      - name: Build plugin and verify repo-root marketplace sync
+        run: uv run distributions/codex/mica/build.py --check-repo
       - name: Install with Codex and check MCP and skill
         env:
           CODEX_HOME: ${{ runner.temp }}/mica-codex
         run: |
           mkdir -p "$CODEX_HOME"
           codex_cli() { npx --yes @openai/codex@0.180.0 "$@"; }
-          codex_cli plugin marketplace add "$PWD/dist/codex"
+          codex_cli plugin marketplace add "$PWD"
           codex_cli plugin add mica@krmeow-mica-skill --json > "$RUNNER_TEMP/install.json"
           installed="$(jq -er .installedPath "$RUNNER_TEMP/install.json")"
           test -s "$installed/skills/mica-gzh/SKILL.md"

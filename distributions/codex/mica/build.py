@@ -4,8 +4,10 @@
 # ///
 """Build a standalone Codex plugin ZIP and the matching local marketplace."""
 
+import argparse
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -97,7 +99,31 @@ def validate(files, manifest):
             raise ValueError(f"Possible credential in {path}")
 
 
-def build():
+def sync_tree(src, dst):
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dst)
+
+
+def check_repo_sync(expected_files):
+    repo_plugin = ROOT / "plugins/mica"
+    repo_catalog = ROOT / ".agents/plugins/marketplace.json"
+    expected_catalog = (HERE / "marketplace.json").read_bytes()
+    if not repo_catalog.is_file() or repo_catalog.read_bytes() != expected_catalog:
+        raise ValueError(".agents/plugins/marketplace.json is out of sync; run with --sync-repo")
+    if not repo_plugin.is_dir():
+        raise ValueError("plugins/mica is missing; run with --sync-repo")
+    actual = {
+        p.relative_to(repo_plugin).as_posix(): p.read_bytes()
+        for p in repo_plugin.rglob("*")
+        if p.is_file()
+    }
+    if actual != expected_files:
+        raise ValueError("plugins/mica is out of sync with build output; run with --sync-repo")
+
+
+def build(sync_repo=False, verify_repo=False):
     manifest = json.loads((HERE / "plugin.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
@@ -128,6 +154,15 @@ def build():
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_bytes((HERE / "marketplace.json").read_bytes())
         archive.replace(output)
+    if sync_repo:
+        sync_tree(MARKET / "plugins/mica", ROOT / "plugins/mica")
+        repo_catalog = ROOT / ".agents/plugins/marketplace.json"
+        repo_catalog.parent.mkdir(parents=True, exist_ok=True)
+        repo_catalog.write_bytes((HERE / "marketplace.json").read_bytes())
+        print(f"Synced repo marketplace at {ROOT / '.agents/plugins/marketplace.json'} and {ROOT / 'plugins/mica'}")
+    if verify_repo:
+        check_repo_sync(files)
+        print("Verified repo marketplace is in sync")
     for old in DIST.glob("mica-codex-plugin-v*.zip"):
         if old != output:
             old.unlink()
@@ -135,4 +170,8 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sync-repo", action="store_true", help="Sync root .agents/plugins/marketplace.json and plugins/mica/")
+    parser.add_argument("--check-repo", action="store_true", help="Fail if root repo marketplace is out of sync")
+    args = parser.parse_args()
+    build(sync_repo=args.sync_repo, verify_repo=args.check_repo)

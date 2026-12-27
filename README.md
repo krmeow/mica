@@ -14,6 +14,16 @@ npx skills add krmeow/mica-skill --skill mica-gzh
 
 Add `-g` to install globally.
 
+### Codex / ChatGPT Desktop Plugin Marketplace (1-click)
+
+Add marketplace `krmeow/mica-skill`, then install **米卡 Mica**:
+
+```bash
+codex plugin marketplace add krmeow/mica-skill
+codex plugin add mica@krmeow-mica-skill
+codex mcp login mica --scopes mcp
+```
+
 ### Claude Code Plugin Marketplace
 
 ```bash
