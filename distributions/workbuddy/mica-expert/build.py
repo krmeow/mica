@@ -42,10 +42,16 @@ def validate_plugin(meta: dict, agent_md: str, avatar_bytes: bytes) -> tuple[str
 
     zh_desc = meta["displayDescription"]["zh"]
     if not (40 <= len(zh_desc) <= 50):
-        raise ValueError(f"displayDescription.zh length must be 40-50 chars, got {len(zh_desc)}: {zh_desc}")
+        raise ValueError(
+            f"displayDescription.zh length must be 40-50 chars, got {len(zh_desc)}: {zh_desc}"
+        )
 
     if meta["defaultInitPrompt"] != meta["quickPrompts"][0]:
         raise ValueError("defaultInitPrompt must match quickPrompts[0] verbatim")
+
+    deps = meta.get("dependencies", {})
+    if deps.get("connectors") != ["mica"] or "mcpServers" in deps:
+        raise ValueError("dependencies must reference the published 'mica' connector only")
 
     w, h = png_dimensions(avatar_bytes)
     if (w, h) != (512, 512):
@@ -64,18 +70,12 @@ def validate_plugin(meta: dict, agent_md: str, avatar_bytes: bytes) -> tuple[str
 
 def main() -> None:
     meta = json.loads((HERE / "plugin.json").read_text(encoding="utf-8"))
-    mcp_cfg = json.loads((HERE / "mcp.json").read_text(encoding="utf-8"))
     agent_path = HERE / "agents" / f"{meta['agentName']}.md"
     agent_md = agent_path.read_text(encoding="utf-8")
     avatar_bytes = (HERE / "avatars/expert.png").read_bytes()
-    mcp_icon = (HERE / "avatars/mcp-icon.svg").read_bytes()
     readme = (HERE / "README.md").read_text(encoding="utf-8")
 
     name, version = validate_plugin(meta, agent_md, avatar_bytes)
-    if "mica" not in mcp_cfg.get("mcpServers", {}):
-        raise ValueError("mcp.json must declare mcpServers.mica")
-    if mcp_cfg["mcpServers"]["mica"]["x-workbuddy"]["auth"]["type"] != "oauth":
-        raise ValueError("mcp.json must use OAuth auth")
 
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=SOURCE).decode().split("\0")
     skill_files: dict[str, bytes] = {}
@@ -101,9 +101,8 @@ def main() -> None:
         (stage / "agents").mkdir()
 
         shutil.copyfile(HERE / "plugin.json", stage / ".codebuddy-plugin/plugin.json")
-        shutil.copyfile(HERE / "mcp.json", stage / ".mcp.json")
+        # 注意：不打包根目录 .mcp.json，避免 WorkBuddy 将其作为兜底自带 MCP 加载
         (stage / "avatars/expert.png").write_bytes(avatar_bytes)
-        (stage / "avatars/mcp-icon.svg").write_bytes(mcp_icon)
         (stage / "agents" / f"{meta['agentName']}.md").write_text(agent_md, encoding="utf-8")
         (stage / "README.md").write_text(readme, encoding="utf-8")
 
