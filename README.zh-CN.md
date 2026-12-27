@@ -21,6 +21,7 @@ npx skills add krmeow/mica-skill --skill mica-gzh
 
 ### 各平台分发包
 
+- **WorkBuddy 专家（人设 + 内置 OAuth MCP + Skill）**：见 [distributions/workbuddy/mica-expert](distributions/workbuddy/mica-expert/README.md)
 - **WorkBuddy 连接器（MCP OAuth + Skill）**：见 [distributions/workbuddy/mica](distributions/workbuddy/mica/README.md)
 - **WorkBuddy 独立技能包**：见 [distributions/workbuddy/mica-skill](distributions/workbuddy/mica-skill/README.md)
 - **OpenAI Codex 插件（OAuth MCP + Skill）**：见 [distributions/codex/mica](distributions/codex/mica/README.md)
@@ -40,7 +41,8 @@ mica-skill/
 └── distributions/
     ├── workbuddy/
     │   ├── mica/                   # WorkBuddy 连接器薄壳与打包脚本
-    │   └── mica-skill/             # WorkBuddy 技能市场薄壳与打包脚本
+    │   ├── mica-skill/             # WorkBuddy 技能市场薄壳与打包脚本
+    │   └── mica-expert/            # WorkBuddy 专家薄壳与打包脚本
     └── codex/
         └── mica/                   # Codex 插件薄壳与打包脚本
 ```

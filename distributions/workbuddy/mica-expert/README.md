@@ -1,0 +1,17 @@
+# 米卡 · WorkBuddy 专家包（Mica WeChat Expert）
+
+基于仓库共享技能 [`skills/mica-gzh`](../../../skills/mica-gzh/) 和内置远程 MCP（`https://mica-api.krmeow.com/mcp`，OAuth 2.1 动态注册）打包的 WorkBuddy 专家。
+
+用户在专家市场点击「召唤专家」后，WorkBuddy 会自动弹出 **米卡 Mica** OAuth 授权卡片，授权完成即可直接进行选题、撰稿、多主题排版、传图/AI 生图、草稿管理与确认后发布。
+
+## 构建
+
+```bash
+uv run distributions/workbuddy/mica-expert/build.py
+```
+
+输出产物：`dist/mica-wechat-expert-v<version>.zip`。
+
+## 发版
+
+推送 `workbuddy-mica-expert-v<version>` tag 会由 GitHub Actions 自动校验、打包并发布 GitHub Release。

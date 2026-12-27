@@ -36,7 +36,8 @@ mica-skill/
 └── distributions/
     ├── workbuddy/
     │   ├── mica/                   # WorkBuddy Connector bundle (MCP OAuth + Skill)
-    │   └── mica-skill/             # WorkBuddy standalone Skill Market bundle
+    │   ├── mica-skill/             # WorkBuddy standalone Skill Market bundle
+    │   └── mica-expert/            # WorkBuddy Expert bundle (Agent + OAuth MCP + Skill)
     └── codex/
         └── mica/                   # OpenAI Codex plugin bundle (OAuth MCP + Skill)
 ```
