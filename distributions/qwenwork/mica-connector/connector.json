@@ -2,8 +2,8 @@
   "server_key": "mica",
   "display_name": "Mica",
   "display_name_cn": "米卡",
-  "description": "通过 MCP 管理微信公众号：支持封面与配图直传、AI 生图、多主题排版、创建与原地修改草稿箱文章，轻松完成图文创作并存入公众号草稿箱。",
-  "version": "1.0.0",
+  "description": "通过 MCP 管理微信公众号：支持封面与配图直传、AI 生图、多主题排版、创建与原地修改草稿箱文章，轻松完成图文创作并存入公众号草稿箱。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com",
+  "version": "1.0.1",
   "provider_name": "科秒智创（杭州）科技有限公司",
   "category_code": "productivity",
   "tags": ["微信公众号", "内容创作", "AI 生图", "排版", "MCP"]
