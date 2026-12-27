@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mica": {
+      "type": "http",
+      "url": "https://mica-api.krmeow.com/mcp",
+      "auth_type": "oauth"
+    }
+  }
+}
