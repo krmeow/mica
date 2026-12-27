@@ -1,6 +1,6 @@
 ---
 name: mica-gzh
-description: 用米卡（Mica）把文章发进微信公众号的完整流程：接入、写作、排版、传图、建草稿、用户确认后发布并回查状态。用户说「发公众号」「推草稿」「发布到微信公众号」，或要求写公众号文章、起标题、排版公众号 HTML 时使用。
+description: 用米卡（Mica）把文章发进微信公众号的完整流程：接入、写作、排版、传图、建草稿、用户确认后发布并回查状态。用户说「发公众号」「推草稿」「发布到微信公众号」，或要求写公众号文章、起标题、排版公众号 HTML 时使用。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica

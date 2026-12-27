@@ -33,7 +33,7 @@ def adapt(files):
     meta = {
         "name": name,
         "display_name": market["display_name"],
-        "description": source["description"],
+        "description": market.get("description") or source["description"],
         "author": market["author"],
         "version": version,
         "initial_prompt": market["initial_prompt"],

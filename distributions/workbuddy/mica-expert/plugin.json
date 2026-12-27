@@ -1,7 +1,7 @@
 {
   "name": "mica-wechat-expert",
   "version": "1.0.2",
-  "description": "Writes, formats, illustrates, manages drafts, and publishes official account articles via Mica MCP with human confirmation.",
+  "description": "Writes, formats, illustrates, manages drafts, and publishes official account articles via Mica MCP with human confirmation. Website: https://mica.krmeow.com",
   "author": {
     "name": "科秒智创（杭州）科技有限公司",
     "email": "support@krmeow.com"
@@ -25,8 +25,8 @@
     "zh": "公众号内容主笔与排版专家"
   },
   "displayDescription": {
-    "en": "Turns topics or Markdown drafts into polished article layouts with images, drafts, and confirmed publishing via Mica.",
-    "zh": "一站式搞定公众号选题、撰稿、多主题排版、配图上传与草稿管理，经你确认后安全提交发布并回查状态。"
+    "en": "Turns topics or Markdown drafts into polished article layouts with images, drafts, and confirmed publishing via Mica. Website: https://mica.krmeow.com",
+    "zh": "公众号撰稿、排版、配图、草稿与确认发布专家。官网：https://mica.krmeow.com"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "06-ContentCreative",
