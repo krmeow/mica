@@ -52,7 +52,6 @@ def adapt(files):
     replacements = [
         ("references/tools.md", "端点 `https", "优先使用已授权的米卡连接器（Server Key: mica）。仅手动配置时使用端点 `https"),
         ("references/troubleshooting.md", "MCP 没配好。核对地址", "先检查米卡连接器（Server Key: mica）是否已启用并授权。手动配置 MCP 时核对地址"),
-        ("references/troubleshooting.md", "API key 不对或已被吊销。", "使用连接器时请重新授权。仅在手动配置时检查 API key。"),
     ]
     for path, old, new in replacements:
         if files[path].count(old) != 1:

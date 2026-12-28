@@ -60,8 +60,6 @@ def adapt(files):
     files["SKILL.md"] = f"---\n{header}---\n{body.replace('assets/', 'templates/')}"
 
     replacements = [
-        ("SKILL.md", "没有封面先生成或向用户要", "没有封面先向用户要图，或征得同意后生成"),
-        ("SKILL.md", "没图时用米卡生图", "没图时经用户同意再用米卡生图"),
         (
             "references/tools.md",
             "端点 `https",
@@ -71,11 +69,6 @@ def adapt(files):
             "references/troubleshooting.md",
             "MCP 没配好。核对地址",
             "先检查米卡连接器是否已启用并授权。手动配置 MCP 时核对地址",
-        ),
-        (
-            "references/troubleshooting.md",
-            "API key 不对或已被吊销。",
-            "使用连接器时请重新授权。仅在手动配置时检查 API key。",
         ),
     ]
     for path, old, new in replacements:

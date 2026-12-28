@@ -23,11 +23,14 @@ def main():
     if not path.is_file():
         print(f"找不到图片文件: {path}")
         return 2
+    if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp", ".gif"}:
+        print(f"不支持的图片格式 {path.suffix}：正文图只收 jpg/png，封面收 bmp/png/jpg/gif，先转格式再传")
+        return 2
     boundary = uuid.uuid4().hex
     mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     body = (
         f"--{boundary}\r\n"
-        f'Content-Disposition: form-data; name="media"; filename="{path.name}"\r\n'
+        f'Content-Disposition: form-data; name="media"; filename="image{path.suffix.lower()}"\r\n'
         f"Content-Type: {mime}\r\n\r\n"
     ).encode() + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
     req = urllib.request.Request(

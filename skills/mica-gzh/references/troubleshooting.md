@@ -5,7 +5,7 @@
 ## 接入阶段
 
 - **看不到工具**：MCP 没配好。核对地址 `https://mica-api.krmeow.com/mcp`、传输方式 Streamable HTTP、请求头 `Authorization: Bearer <API key>`；改完重启客户端。
-- **401 / 未授权类提示**：API key 不对或已被吊销。去米卡控制台「API Key 管理」确认，必要时新建一把并更新客户端配置。不要让用户把 key 发到对话里核对。
+- **401 / 未授权类提示**：OAuth 连接先在客户端重新授权；手动 API Key 配置则检查 key 是否填错或已被吊销，去米卡控制台「API Key 管理」确认，必要时新建一把并更新客户端配置。不要让用户把 key 发到对话里核对。
 - **还没有可用的默认公众号**：控制台里没登记公众号，或登记了但没设默认。去「公众号管理」登记并设默认，或在工具 `account` 参数里写公众号名称。
 
 ## 登记公众号
@@ -16,6 +16,7 @@
 ## 传图
 
 - **直传地址过期/已使用**：upload_url 10 分钟有效、只能用一次。重新调用 create_image_upload 申请新地址，不要重试旧地址。
+- **图片格式被拒**：正文图只收 jpg/png，封面收 bmp/png/jpg/gif。webp 等格式先转 jpg/png 再直传。
 - **正文图片发出去不见了**：正文里混了外链图片，微信会过滤。所有图片先 create_image_upload(purpose=article_image) 直传，换成 mmbiz URL 再组装正文。
 - **封面不显示/被裁**：封面用横版图，走 purpose=cover；不要拿正文图凑 thumb_media_id。
 

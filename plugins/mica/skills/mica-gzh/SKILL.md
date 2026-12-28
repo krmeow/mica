@@ -1,10 +1,11 @@
 ---
 name: mica-gzh
-description: 用米卡（Mica）把文章发进微信公众号的完整流程：接入、写作、排版、传图、建草稿、用户确认后发布并回查状态。用户说「发公众号」「推草稿」「发布到微信公众号」，或要求写公众号文章、起标题、排版公众号 HTML 时使用。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com
+description: 用米卡（Mica）把文章发进微信公众号：传图、排版、建草稿、用户确认后发布并回查状态。用户明确要发公众号、推草稿、发布到微信公众号，或要用米卡排版发布时使用；只写文章、起标题、不涉及发布时不要用。使用前在米卡官网绑定公众号：https://mica.krmeow.com
+license: MIT
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica
-  version: "1.0.1"
+  version: "1.0.2"
   homepage: https://mica.krmeow.com
 ---
 
@@ -12,7 +13,7 @@ metadata:
 
 一条流水线：**接入 → 写作 → 排版 → 发布**。按用户给的东西跳步：给了成稿就从排版或发布开始；只想推草稿就直达发布段。排版也可以跳过——`add_draft` 能直接吃 `content_markdown`（米卡侧转行内样式），要更好看、更可控时才走排版段。
 
-随附资源：预检与直传脚本在 `scripts/`，工具参数、风格令牌、排查手册在 `references/`，原稿与偏好模板在 `assets/`，用到哪段再读哪份。
+随附资源：预检与直传脚本在 `scripts/`，工具参数、风格令牌、排查手册在 `references/`，原稿与偏好模板在 `assets/`，用到哪段再读哪份。下文的 `scripts/...` 等路径都相对于本 skill 目录，执行时用 skill 目录的实际路径，不要假设当前工作目录就是 skill 目录。
 
 红线先行：发布前必须把定稿（标题、摘要、封面、正文）给用户确认，确认哪版发哪版，改动后重新确认；不把任何 token、AppSecret 写进文章、文档或日志。
 
@@ -32,7 +33,7 @@ metadata:
 |---|---|---|
 | `default_account` | 空（默认公众号） | 登记了多个公众号时先选一个，值填登记时起的公众号名称；工具的 `account` 参数留空即默认公众号 |
 | `default_author` | 空 | `add_draft` 的 `author` 兜底，≤ 16 字 |
-| `need_open_comment` | `true` | 是否打开留言 |
+| `need_open_comment` | `true` | 是否打开留言。服务端不传默认关，建/改草稿时必须显式传这个值，不要省略 |
 | `only_fans_can_comment` | `false` | 仅粉丝可留言（需同时打开留言） |
 | `default_theme` | 空 | 排版风格名；空表示每次现选 |
 | `content_source_url` | 空 | 「阅读原文」链接，≤ 1KB |
@@ -54,7 +55,7 @@ metadata:
 
 内容红线：不搬运资讯、不洗稿，引用标注来源；不碰雇主/客户内部信息，讲自己项目只讲公开部分；医疗、金融、法律等专业结论给信息不给指令，并提示咨询专业人士。
 
-交接格式（原稿包，模板见 [assets/article-template.md](assets/article-template.md)；写完先跑 `python3 scripts/check_draft.py <原稿.md>` 预检字段与外链）：
+交接格式（原稿包，模板见 [assets/article-template.md](assets/article-template.md)；写完先跑 `python3 scripts/check_draft.py <原稿.md>` 预检字段与外链）。注意原稿包的 frontmatter 是给流程看的，传 `content_markdown` 前要剥掉整段 frontmatter（服务端只认 title/author/digest/theme，cover/images/references 传过去会被静默丢弃），标题等字段改走工具参数：
 
 ```markdown
 ---
@@ -77,7 +78,7 @@ references:
 
 任务只有一件：把原稿排得好看且在微信里不走样。**不改写观点、不润色文案**，发现错别字只报告不擅改。
 
-**先选主题，再动手。**用户没说主题且偏好里没有 `default_theme` 时，停下来把适合本文的 2–3 套主题报给用户选（附预览链接 https://mica.krmeow.com/themes ，或用户说「你定」）。内置五套：`default` 简约（资讯随笔）、`ocean` 深蓝（科技/产品/教程）、`warm` 暖橙（生活/故事）、`forest` 墨绿（人文/长文）、`mono` 黑白（观点/评论）。同一账号尽量固定一套形成识别度；用户选定后建议记进偏好 `default_theme`，以后不再问。
+**先选主题，再动手。**用户没说主题且偏好里没有 `default_theme` 时，按题材替用户选一套并在报告里说明，不要为选主题单独停下来问；用户在意风格或明确想挑时，再把 2–3 套候选和预览链接 https://mica.krmeow.com/themes 给他选。内置五套：`default` 简约（资讯随笔）、`ocean` 深蓝（科技/产品/教程）、`warm` 暖橙（生活/故事）、`forest` 墨绿（人文/长文）、`mono` 黑白（观点/评论）。同一账号尽量固定一套形成识别度；用户选定后建议记进偏好 `default_theme`，以后不再问。
 
 两条排版路径，默认走第一条：
 1. **Markdown + 主题（默认）**：正文传 `content_markdown`，`theme` 传选定的主题 id，服务端渲染。简单可靠。
@@ -109,16 +110,17 @@ references:
 - [ ] 3. 处理外链：正文普通外链转文末「参考链接」引用
 - [ ] 4. 封面图直传：create_image_upload(purpose=cover) → curl 直传 → thumb_media_id
 - [ ] 5. 正文图直传：每张图 create_image_upload(purpose=article_image) → mmbiz URL 写回正文
-- [ ] 6. add_draft 建草稿（content_html 或 content_markdown 二选一，带 idempotency_key），记下草稿 media_id
-- [ ] 7. 把定稿（标题/摘要/封面/正文要点）给用户确认
-- [ ] 8. 用户确认后 submit_publish；个人/未认证号跳过此步，停在草稿并说明
-- [ ] 9. get_publish_status 回查，把状态与文章链接报告给用户
+- [ ] 6. 把定稿（标题/摘要/封面/正文全文）给用户确认；只推草稿不发布的，确认后建草稿并请用户去后台预览
+- [ ] 7. add_draft 建草稿（content_html 或 content_markdown 二选一，带 idempotency_key，显式传 need_open_comment），记下草稿 media_id
+- [ ] 8. 用户已确认定稿且要求发布时 submit_publish（建草稿后内容没改过不用重复确认）；个人/未认证号跳过此步，停在草稿并说明
+- [ ] 9. get_publish_status（传 submit_publish 返回的 publish_id）回查，把状态与文章链接报告给用户
 ```
 
 细节：
 
-- **封面必填**：`thumb_media_id` 没有默认值。没有封面先生成或向用户要，不要拿正文图凑数。
-- **没图时用米卡生图**：`generate_image` 是异步提交，立即返回 `generation_id`，生成在后台跑几十秒；用 `get_image_generation` 约每 10 秒轮询，`status=succeeded` 后正文配图拿 mmbiz URL、封面拿 media_id，`status=failed` 不扣张数可改提示词重试。每生成一张消耗 1 张 AI 配图（订阅每月送的先用，用完扣生图包）；不满意重生前先改提示词，不要原样重试。等太久或调用超时先查 `get_image_generation`，不要重复提交同一张图。用户有自己的图时不要生图，先直传用户的图。
+- **封面必填**：`thumb_media_id` 没有默认值。没有封面先向用户要图，或说明额度消耗、征得同意后再生成，不要拿正文图凑数。
+- **没图时经用户同意再用米卡生图**：生成前先说明每张扣 1 张 AI 配图额度并征得同意。`generate_image` 是异步提交，立即返回 `generation_id`，生成在后台跑几十秒；用 `get_image_generation` 约每 10 秒轮询，`status=succeeded` 后正文配图拿 mmbiz URL、封面拿 media_id，`status=failed` 不扣张数可改提示词重试。每生成一张消耗 1 张 AI 配图（订阅每月送的先用，用完扣生图包）；不满意重生前先改提示词，不要原样重试。轮询约 5 分钟还没结果就停下来报告状态，不要无限等，也不要重复提交同一张图；调用超时先查 `get_image_generation`。用户有自己的图时不要生图，先直传用户的图。
+- **图片格式**：正文图只收 jpg/png，封面收 bmp/png/jpg/gif。用户给的是 webp 等其他格式时，先转成 jpg/png 再直传，不要直接传了等报错。
 - **图片一律直传**：`create_image_upload` 拿 `upload_url` 后用 `python3 scripts/upload_image.py <upload_url> <文件>`（或 `curl -F media=@文件`）直传，响应 JSON 即结果。不要把图片转 base64 塞进工具参数。地址 10 分钟有效、只能用一次，过期重新申请。
 - **正文图 URL 必须 mmbiz**：外链图片会被微信过滤，本地图、生成图、网络图都要先直传换 URL 再组装正文。
 - **幂等重试**：`add_draft` 带自定的 `idempotency_key`（如文章 slug 加日期）。同一公众号 10 分钟内同键重复调用只建一篇、返回同一篇；连接断开、结果不确定时同键直接重试。没传键时米卡也会按标题和正文自动去重。

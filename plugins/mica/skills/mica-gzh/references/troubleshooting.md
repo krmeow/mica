@@ -15,6 +15,7 @@
 ## 传图
 
 - **直传地址过期/已使用**：upload_url 10 分钟有效、只能用一次。重新调用 create_image_upload 申请新地址，不要重试旧地址。
+- **图片格式被拒**：正文图只收 jpg/png，封面收 bmp/png/jpg/gif。webp 等格式先转 jpg/png 再直传。
 - **正文图片发出去不见了**：正文里混了外链图片，微信会过滤。所有图片先 create_image_upload(purpose=article_image) 直传，换成 mmbiz URL 再组装正文。
 - **封面不显示/被裁**：封面用横版图，走 purpose=cover；不要拿正文图凑 thumb_media_id。
 

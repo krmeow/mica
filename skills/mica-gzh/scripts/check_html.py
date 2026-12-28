@@ -9,7 +9,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-NEED_STYLE = {"p", "h2", "h3", "blockquote", "ul", "ol", "li", "pre", "code", "hr", "img", "table", "td", "th"}
+NEED_STYLE = {"p", "h2", "h3", "blockquote", "ul", "ol", "li", "pre", "code", "hr", "img", "table", "td", "th", "section", "a"}
 BANNED_TAGS = {"style", "script", "link", "iframe", "form"}
 
 

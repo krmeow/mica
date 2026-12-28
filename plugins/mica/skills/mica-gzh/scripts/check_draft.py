@@ -47,6 +47,9 @@ def main():
             problems.append(f"{field} {len(value)} 字，超过上限 {limit} 字：{value}")
     if not meta.get("digest"):
         warnings.append("没写 digest，微信会截正文前 54 字当摘要，通常不如自己写")
+    extra = [k for k in meta if k not in {"title", "author", "digest", "theme"}]
+    if extra:
+        warnings.append("frontmatter 含服务端不认的字段 " + ", ".join(extra) + "，传 content_markdown 前剥掉整段 frontmatter，标题等改走工具参数")
     if not meta.get("cover"):
         warnings.append("没写 cover 封面需求，add_draft 的 thumb_media_id 必填")
 

@@ -11,7 +11,7 @@
 | `purpose` | 是 | `cover` 封面（直传后返回 `media_id`，给 add_draft 的 `thumb_media_id`）；`article_image` 正文图（返回 mmbiz URL，写回正文） |
 | `account` | 否 | 公众号名称，留空默认 |
 
-返回 `upload_url`：10 分钟有效、只能用一次。用 `scripts/upload_image.py <upload_url> <文件>` 或 `curl -F media=@文件 <upload_url>` 直传，响应 JSON 即结果。过期或已用过就重新申请，不要原样重试旧地址。
+图片格式：正文图只收 jpg/png，封面收 bmp/png/jpg/gif，webp 等格式先转 jpg/png。返回 `upload_url`：10 分钟有效、只能用一次。用 `scripts/upload_image.py <upload_url> <文件>` 或 `curl -F media=@文件 <upload_url>` 直传，响应 JSON 即结果。过期或已用过就重新申请，不要原样重试旧地址。
 
 ## add_draft
 
@@ -19,14 +19,15 @@
 
 | 参数 | 必填 | 说明 |
 |---|---|---|
-| `title` | 是 | ≤ 32 字 |
+| `title` | 条件必填 | ≤ 32 字。用 content_markdown 且标题留空时，取 Markdown 开头的一级标题或 frontmatter 的 title；用 content_html 时必填 |
+| `theme` | 否 | 排版主题 id，只对 content_markdown 生效：default/ocean/warm/forest/mono，留空 default |
 | `thumb_media_id` | 是 | 封面 media_id，来自 create_image_upload(purpose=cover) 直传结果 |
 | `content_markdown` | 二选一 | Markdown 正文，米卡侧转行内样式 HTML |
 | `content_html` | 二选一 | 微信兼容 HTML（全内联 style），排版段产物 |
 | `author` | 否 | ≤ 16 字 |
 | `digest` | 否 | 摘要 ≤ 120 字，不填微信截正文前 54 字 |
 | `content_source_url` | 否 | 「阅读原文」链接 ≤ 1KB |
-| `need_open_comment` | 否 | 是否打开留言 |
+| `need_open_comment` | 否 | 是否打开留言。服务端不传默认关，要开必须显式传 true |
 | `only_fans_can_comment` | 否 | 仅粉丝可留言（需同时打开留言） |
 | `idempotency_key` | 否 | 幂等键：同公众号 10 分钟内同键只建一篇、返回同一篇；不传按标题正文自动去重 |
 | `account` | 否 | 公众号名称，留空默认 |
@@ -43,7 +44,7 @@
 
 ## list_drafts
 
-列草稿箱：`offset`（默认 0）、`count`（默认 20，最多 20）、`include_content`（默认不返回正文）。返回 `total_count` 与 `item` 数组（media_id、标题、更新时间等）。
+列草稿箱：`offset`（默认 0）、`count`（默认 20，最多 20）、`include_content`（默认不返回正文；打开会返回全文，多篇时很占上下文，只在确实需要时开）。返回 `total_count` 与 `item` 数组（media_id、标题、更新时间等）。
 
 ## get_draft
 
@@ -61,7 +62,7 @@
 
 ## get_publish_status
 
-查发布状态。参数：发布任务标识（submit_publish 返回）、`account`（可选）。发布是异步的，状态可能先是处理中；隔一会儿再查，拿到文章链接报告给用户。不要因为处理中就重复 submit_publish。
+查发布状态。参数：`publish_id`（submit_publish 返回的发布任务 id，不是草稿 media_id）、`account`（可选）。发布是异步的，状态可能先是处理中；隔一会儿再查，拿到文章链接报告给用户。不要因为处理中就重复 submit_publish。
 
 ## generate_image / get_image_generation
 
