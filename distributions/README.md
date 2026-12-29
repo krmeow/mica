@@ -87,7 +87,8 @@
      uv run distributions/workbuddy/mica-skill/build.py
      uv run distributions/workbuddy/mica-expert/build.py
      ```
-   - 推送 `main` 后，按需打分端 tag 触发 GitHub Release（单独打 `v1.x.y` 不会匹配 workflow）：
+   - **聚合发版（推荐）**：推送 `v<version>` tag（如 `v1.1.0`）触发 `release-all.yml`，自动构建全部 7 个 `.zip` 产物并挂载到同一个 GitHub Release（带平台对照表）。
+   - **单端补发**：如需单独发布某个平台产物，仍可按分端 tag 触发对应 workflow：
      - `codex-mica-v<version>`
      - `antigravity-mica-v<version>`
      - `qwenwork-mica-v<version>`

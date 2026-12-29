@@ -1,0 +1,103 @@
+name: Release All Mica Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "可选：手动指定已存在的 tag（如 v1.1.0）来补传/创建聚合 Release"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Build and verify all 7 distribution packages
+        run: |
+          rm -rf dist/*.zip
+          uv run distributions/codex/mica/build.py --sync-repo --check-repo
+          uv run distributions/antigravity/mica/build.py
+          chmod +x distributions/workbuddy/mica/build.sh
+          ./distributions/workbuddy/mica/build.sh
+          uv run distributions/workbuddy/mica-skill/build.py
+          uv run distributions/workbuddy/mica-expert/build.py
+          uv run distributions/qwenwork/mica-connector/build.py
+          uv run distributions/qwenwork/mica-skill/build.py
+          echo "==> Built packages:"
+          ls -lh dist/*.zip
+          count=$(ls -1 dist/*.zip | wc -l | tr -d ' ')
+          test "$count" -eq 7 || { echo "::error::Expected 7 zip packages, got $count"; exit 1; }
+
+      - name: Upload combined artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mica-all-packages
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+    needs: build-all
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mica-all-packages
+          path: dist
+
+      - name: Create or update unified GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          ls -lh dist/*.zip
+          cat > release-notes.md <<EOF
+          米卡（Mica）全平台插件、连接器与 Skill 聚合发布包（$TAG）。使用前请前往米卡官网绑定公众号：[https://mica.krmeow.com](https://mica.krmeow.com)
+
+          远程 MCP 服务地址：\`https://mica-api.krmeow.com/mcp\` · 主体：科秒智创（杭州）科技有限公司
+
+          ## 产物对照
+
+          | 文件名 | 适用平台 / 类型 |
+          | --- | --- |
+          $(for f in dist/*.zip; do
+            name=$(basename "$f")
+            case "$name" in
+              mica-codex-plugin-*) desc="OpenAI Codex / ChatGPT Desktop 插件" ;;
+              mica-antigravity-plugin-*) desc="Google Antigravity 原生插件" ;;
+              mica-workbuddy-connector-*) desc="WorkBuddy 连接器（含 Skill）" ;;
+              mica-wechat-publisher-workbuddy-skill-*) desc="WorkBuddy 独立 Skill" ;;
+              mica-wechat-expert-*) desc="WorkBuddy 专家" ;;
+              mica-qwenwork-connector-*) desc="千问办公连接器" ;;
+              mica-wechat-publisher-qwenwork-skill-*) desc="千问办公独立 Skill" ;;
+              *) desc="分发包" ;;
+            esac
+            echo "| \`$name\` | $desc |"
+          done)
+
+          > 通用 Skill（\`npx skills add krmeow/mica --skill mica-gzh\`）与 Claude Code 插件（\`/plugin marketplace add krmeow/mica\`）直接从本仓库安装，无需下载 zip。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --title "Mica $TAG" --notes-file release-notes.md --latest
+          else
+            gh release create "$TAG" dist/*.zip --verify-tag --title "Mica $TAG" --notes-file release-notes.md --latest
+          fi
