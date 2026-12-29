@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mica": {
+      "url": "https://mica-api.krmeow.com/mcp"
+    }
+  }
+}
