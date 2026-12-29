@@ -4,8 +4,8 @@
 
 上传、存草稿和发布依赖 **「米卡」连接器**（Server Key：`mica`，权限范围：`mcp`，需先完成 OAuth 授权）。操作前说明会将所选稿件和图片发送给米卡及微信，按用户要求执行。已有可用工具时直接使用，无需重复配置。工具不可用时按以下步骤引导用户。
 
-1. 登录 https://mica.krmeow.com ，在「公众号管理」绑定公众号，并按提示配置微信后台的 IP 白名单。只在控制台填写 AppID 和 AppSecret。
-2. 在千问办公的连接器市场安装并授权「米卡」（Server Key：`mica`）。授权完成后用 `list_themes` 验证连接。
+1. 登录 https://mica.krmeow.com ，在「公众号管理」点击「扫码绑定公众号」，用管理员微信扫码并勾选「素材管理」（需接口发布时同时勾选「群发与通知」），无需手动配置 IP 白名单。
+2. 在千问办公的连接器市场安装并授权「米卡」（Server Key：`mica`）。授权完成后用 `list_accounts` 或 `list_themes` 验证连接。
 3. 若连接器暂不可用，可在支持自定义 MCP 的客户端手动配置 Streamable HTTP 地址 `https://mica-api.krmeow.com/mcp`，并在客户端安全配置中设置 `Authorization: Bearer <API key>`（需 `mcp` 权限）。
 
 不要让用户把任何密钥或授权凭证发到对话中。未连接时可以交付本地稿件，不能声称已上传、保存到微信或发布。

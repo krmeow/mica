@@ -1,6 +1,6 @@
 {
   "name": "mica",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "用米卡为微信公众号写稿、排版、上传配图、管理草稿，经确认后发布并查询状态。官网：https://mica.krmeow.com",
   "author": {
     "name": "科秒智创（杭州）科技有限公司",
