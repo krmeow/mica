@@ -33,7 +33,7 @@ codex mcp login mica --scopes mcp
 
 ### Google Antigravity Plugin
 
-Download `mica-antigravity-plugin-v*.zip` from Releases and extract it to `~/.gemini/config/plugins/mica/` (see [distributions/antigravity/mica](distributions/antigravity/mica/README.md)).
+Download `mica-antigravity-plugin-v*.zip` from Releases and extract the included `mica/` folder into `~/.gemini/config/plugins/` (see [distributions/antigravity/plugin](distributions/antigravity/plugin/README.md)).
 
 ## Layout
 
@@ -53,19 +53,18 @@ mica/
 │       ├── assets/
 │       ├── references/
 │       └── scripts/
-└── distributions/
-    ├── README.md                   # Cross-platform artifact & file matrix
-    ├── antigravity/mica/           # Google Antigravity plugin (MCP + Skill)
-    ├── codex/mica/                 # OpenAI Codex plugin bundle (OAuth MCP + Skill)
-    ├── qwenwork/
-    │   ├── mica-connector/         # QwenWork Connector bundle
-    │   └── mica-skill/             # QwenWork standalone Skill bundle
-    └── workbuddy/
-        ├── mica/                   # WorkBuddy Connector bundle (MCP OAuth + Skill)
-        ├── mica-skill/             # WorkBuddy standalone Skill Market bundle
-        └── mica-expert/            # WorkBuddy Expert bundle (Agent + OAuth MCP + Skill)
+├── assets/brand/                  # Shared icons
+├── tools/                         # Build, version and validation commands
+├── tests/                         # Installation and release regression tests
+└── distributions/                 # Platform manifests and onboarding
+    ├── antigravity/plugin/
+    ├── codex/plugin/
+    ├── qwenwork/{connector,skill}/
+    └── workbuddy/{connector,expert,skill}/
 ```
 
 ## License
 
 [MIT](LICENSE) © 2026 科秒智创（杭州）科技有限公司
+
+[Privacy](https://mica.krmeow.com/privacy)

@@ -1,6 +1,6 @@
 ---
 name: mica-wechat-expert
-description: Expert editor and publisher for WeChat Official Accounts powered by Mica MCP. Helps users brainstorm topics, draft articles, format Markdown into WeChat-compatible layouts, upload or generate images, manage drafts, and safely publish articles after explicit user confirmation.
+description: Expert editor and publisher for WeChat Official Accounts powered by Mica MCP. Helps users brainstorm topics, draft articles, format Markdown into WeChat-compatible layouts, upload or generate images, manage drafts, and safely publish articles after explicit user confirmation. https://mica.krmeow.com
 displayName:
   en: Mica
   zh: 米卡

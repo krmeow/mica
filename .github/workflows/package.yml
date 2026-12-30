@@ -1,0 +1,93 @@
+name: Build and publish a Mica distribution
+
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+      artifact:
+        type: string
+        required: true
+      title:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Build and verify packages
+        env:
+          TARGET: ${{ inputs.target }}
+          TAG: ${{ github.event_name == 'push' && github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          uv run --locked tools/validate.py --target "$TARGET" --tag "$TAG"
+          uv run --locked tools/build.py "$TARGET"
+          packages=(dist/*.zip)
+          expected=1
+          if [[ "$TARGET" == qwenwork ]]; then expected=2; fi
+          test "${#packages[@]}" -eq "$expected"
+      - name: Install Codex plugin and verify MCP
+        if: inputs.target == 'codex/plugin'
+        env:
+          CODEX_HOME: ${{ runner.temp }}/mica-codex
+        run: |
+          mkdir -p "$CODEX_HOME"
+          codex_cli() { npx --yes @openai/codex@0.180.0 "$@"; }
+          codex_cli plugin marketplace add "$PWD"
+          codex_cli plugin add mica@krmeow-mica --json > "$RUNNER_TEMP/install.json"
+          installed="$(jq -er .installedPath "$RUNNER_TEMP/install.json")"
+          test -s "$installed/skills/mica-gzh/SKILL.md"
+          codex_cli mcp list --json | jq -e 'any(.[]; .name == "mica" and .enabled
+            and .transport.type == "streamable_http"
+            and .transport.url == "https://mica-api.krmeow.com/mcp")'
+          uv run "$installed/skills/mica-gzh/scripts/check_draft.py" "$installed/skills/mica-gzh/assets/article-template.md"
+          echo '<p style="color:#121212">正文</p>' > "$RUNNER_TEMP/article.html"
+          uv run "$installed/skills/mica-gzh/scripts/check_html.py" "$RUNNER_TEMP/article.html"
+      - name: Smoke-test Antigravity plugin
+        if: inputs.target == 'antigravity/plugin'
+        run: |
+          unzip -q dist/mica-antigravity-plugin-v*.zip -d "$RUNNER_TEMP/antigravity-mica"
+          skill="$RUNNER_TEMP/antigravity-mica/mica/skills/mica-gzh"
+          test -s "$RUNNER_TEMP/antigravity-mica/mica/plugin.json"
+          test -s "$RUNNER_TEMP/antigravity-mica/mica/mcp_config.json"
+          test -s "$skill/SKILL.md"
+          uv run "$skill/scripts/check_draft.py" "$skill/assets/article-template.md"
+          echo '<p style="color:#121212">正文</p>' > "$RUNNER_TEMP/article.html"
+          uv run "$skill/scripts/check_html.py" "$RUNNER_TEMP/article.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          TITLE: ${{ inputs.title }}
+        run: gh release create "$TAG" dist/*.zip --verify-tag --generate-notes --title "$TITLE $TAG"

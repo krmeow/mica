@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica
-  version: "1.1.0"
+  version: "1.2.0"
   homepage: https://mica.krmeow.com
 ---
 
@@ -17,6 +17,7 @@ metadata:
 
 红线先行：发布前必须把定稿（标题、摘要、封面、正文）给用户确认，确认哪版发哪版，改动后重新确认；删草稿前先确认目标草稿；不把任何 token、API key 或授权码写进文章、文档或日志。
 
+<!-- mica:onboarding:start -->
 ## 0. 接入（工具不可见时先做这步）
 
 看不到 `list_accounts`、`add_draft` 等工具时，不要硬编调用，先引导用户完成接入。两条路，优先第一条：
@@ -29,6 +30,7 @@ metadata:
    ```
 
 两种方式都要先在 https://mica.krmeow.com 注册登录控制台，在「公众号管理」点击 **扫码绑定公众号**，用公众号管理员的微信扫码并授予 **素材管理** 权限（需要通过接口发布时，同时勾选 **群发与通知**）。已有旧版绑定时，在原公众号一行点 **扫码授权** 原地迁移即可，无需删除重绑或配置 IP 白名单。API key、token 和授权码只进客户端自己的安全配置，绝不让用户发到对话里。接入后应能看到十四个工具：`list_accounts`、`add_draft`、`update_draft`、`delete_draft`、`list_drafts`、`get_draft`、`list_themes`、`create_image_upload`、`generate_image`、`get_image_generation`、`submit_publish`、`get_publish_status`、`upload_material`、`get_material`。授权后可先用 `list_accounts` 或 `list_themes` 检查连接。
+<!-- mica:onboarding:end -->
 
 ## 偏好配置
 

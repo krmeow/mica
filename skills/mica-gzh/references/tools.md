@@ -1,6 +1,7 @@
 # 米卡 MCP 工具参考
 
-端点 `https://mica-api.krmeow.com/mcp`，无状态 Streamable HTTP（不下发也不校验 `Mcp-Session-Id`，`GET`/`DELETE` 返回 `405`）。主流客户端推荐通过 OAuth 2.1 一键授权接入，CLI 或自定义客户端使用请求头 `Authorization: Bearer <API key>`。所有工具的 `account` 参数都是公众号名称（`list_accounts` 返回的 `name`），留空用默认公众号；只能操作自己名下的公众号，同一用户的所有 API Key 与 OAuth 授权共享 **8 个并发名额**。
+<!-- mica:transport:start -->
+端点 `https://mica-api.krmeow.com/mcp`，无状态 Streamable HTTP（不下发也不校验 `Mcp-Session-Id`，`GET`/`DELETE` 返回 `405`）。主流客户端推荐通过 OAuth 2.1 一键授权接入，CLI 或自定义客户端使用请求头 `Authorization: Bearer <API key>`。<!-- mica:transport:end -->所有工具的 `account` 参数都是公众号名称（`list_accounts` 返回的 `name`），留空用默认公众号；只能操作自己名下的公众号，同一用户的所有 API Key 与 OAuth 授权共享 **8 个并发名额**。
 
 ## list_accounts
 

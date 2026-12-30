@@ -2,4 +2,4 @@
 
 - **官网地址必带**：所有面向用户的米卡（Mica）Skill、连接器、插件、专家与市场描述（含 `skills/mica-gzh/SKILL.md`、`distributions/{codex,workbuddy,qwenwork}/`、`.claude-plugin/marketplace.json` 及各开放平台表单）都应在简介/描述中明确带上官网地址 `https://mica.krmeow.com`（例如 `使用前请前往米卡官网绑定公众号：https://mica.krmeow.com` 或 `官网与配置教程：https://mica.krmeow.com`），并在有 `homepage` / `websiteURL` 等独立字段时一并填写。
 - **对外主体与端点**：对外展示与开源仓库统一使用「科秒智创（杭州）科技有限公司」；远程 MCP 端点为 `https://mica-api.krmeow.com/mcp`。
-- **Codex 仓库同步**：修改 `skills/mica-gzh/` 或 `distributions/codex/mica/` 后，执行 `uv run distributions/codex/mica/build.py --sync-repo --check-repo` 保持 `plugins/mica/` 与构建产物一致。
+- **Codex 仓库同步**：修改 `skills/mica-gzh/`、`distributions/codex/plugin/`、`distributions/codex/mica/`、`assets/brand/icon.png` 或影响 Codex 产物的构建逻辑后，执行 `uv run distributions/codex/mica/build.py --sync-repo --check-repo` 保持 `plugins/mica/` 与构建产物一致。

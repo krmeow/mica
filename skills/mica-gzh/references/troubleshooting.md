@@ -4,9 +4,11 @@
 
 ## 接入阶段
 
-- **看不到工具**：MCP 没配好。核对地址 `https://mica-api.krmeow.com/mcp`、传输方式 Streamable HTTP、请求头 `Authorization: Bearer <API key>`；改完重启客户端。
+<!-- mica:auth:start -->
+- **看不到工具**：<!-- mica:manual:start -->MCP 没配好。核对地址<!-- mica:manual:end --> `https://mica-api.krmeow.com/mcp`、传输方式 Streamable HTTP、请求头 `Authorization: Bearer <API key>`；改完重启客户端。
 - **401 / 未授权类提示**：OAuth 连接先在客户端重新授权；手动 API Key 配置则检查 key 是否填错或已被吊销，去米卡控制台「API Key 管理」确认，必要时新建一把并更新客户端配置。不要让用户把 key 发到对话里核对。
 - **切号后异常或客户端报 `405`**：米卡 MCP 为无状态 Streamable HTTP（不下发也不校验 `Mcp-Session-Id`，`GET`/`DELETE` 返回 `405`）。切号后直接重新完成 OAuth 授权即可，无需重启客户端清会话。
+<!-- mica:auth:end -->
 - **还没有可用的默认公众号**：控制台里没绑定公众号，或绑定了但没设默认。去「公众号管理」扫码绑定并设默认，或先调 `list_accounts` 获取可用 `name` 传入 `account`。
 
 ## 公众号绑定与权限

@@ -2,53 +2,27 @@ name: Build WorkBuddy Mica Expert
 
 on:
   push:
-    branches:
-      - main
-    paths:
+    branches: [main]
+    tags: ["workbuddy-mica-expert-v*"]
+    paths: &inputs
       - "skills/mica-gzh/**"
-      - "distributions/workbuddy/mica-expert/**"
+      - "tools/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "distributions/workbuddy/**"
+      - ".github/workflows/package.yml"
       - ".github/workflows/workbuddy-mica-expert.yml"
-    tags:
-      - "workbuddy-mica-expert-v*"
+  pull_request:
+    branches: [main]
+    paths: *inputs
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: false
-      - name: Build and validate expert package
-        run: uv run distributions/workbuddy/mica-expert/build.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mica-wechat-expert
-          path: dist/mica-wechat-expert-v*.zip
-          if-no-files-found: error
-
-  release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/workbuddy-mica-expert-v')
-    needs: build
-    runs-on: ubuntu-latest
+  package:
     permissions:
       contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: mica-wechat-expert
-      - name: Publish GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          package="mica-wechat-expert-${TAG#workbuddy-mica-expert-}.zip"
-          test -f "$package" || { echo "::error::Tag must match plugin.json version"; exit 1; }
-          gh release create "$TAG" "$package" --verify-tag --generate-notes --title "Mica WorkBuddy Expert $TAG"
+    uses: ./.github/workflows/package.yml
+    with:
+      target: workbuddy/expert
+      artifact: mica-wechat-expert
+      title: Mica WorkBuddy Expert

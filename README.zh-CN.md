@@ -31,11 +31,12 @@ codex mcp login mica --scopes mcp
 
 ### 各平台分发包
 
-- **WorkBuddy 专家（人设 + 内置 OAuth MCP + Skill）**：见 [distributions/workbuddy/mica-expert](distributions/workbuddy/mica-expert/README.md)
-- **WorkBuddy 连接器（MCP OAuth + Skill）**：见 [distributions/workbuddy/mica](distributions/workbuddy/mica/README.md)
-- **WorkBuddy 独立技能包**：见 [distributions/workbuddy/mica-skill](distributions/workbuddy/mica-skill/README.md)
-- **Google Antigravity 插件（Streamable HTTP MCP + Skill）**：见 [distributions/antigravity/mica](distributions/antigravity/mica/README.md)
-- **OpenAI Codex 插件（OAuth MCP + Skill）**：见 [distributions/codex/mica](distributions/codex/mica/README.md)
+- **WorkBuddy 专家（人设 + 依赖已上架的米卡连接器 + Skill）**：见 [distributions/workbuddy/expert](distributions/workbuddy/expert/README.md)
+- **WorkBuddy 连接器（MCP OAuth + Skill）**：见 [distributions/workbuddy/connector](distributions/workbuddy/connector/README.md)
+- **WorkBuddy 独立技能包**：见 [distributions/workbuddy/skill](distributions/workbuddy/skill/README.md)
+- **Google Antigravity 插件（Streamable HTTP MCP + Skill）**：见 [distributions/antigravity/plugin](distributions/antigravity/plugin/README.md)
+- **OpenAI Codex 插件（OAuth MCP + Skill）**：见 [distributions/codex/plugin](distributions/codex/plugin/README.md)
+- **千问办公**：[连接器](distributions/qwenwork/connector/README.md) 和 [独立技能](distributions/qwenwork/skill/README.md)
 - **各产物需要用到哪些文件？** 见完整对照文档：[distributions/README.md](distributions/README.md)（涵盖清单差异、MCP 文件名、图标、构建脚本与发版 tag）。
 
 ## 目录结构
@@ -54,19 +55,18 @@ mica/
 │       ├── assets/
 │       ├── references/
 │       └── scripts/
-└── distributions/
-    ├── README.md                   # 多平台产物文件与规范对照矩阵
-    ├── antigravity/mica/           # Google Antigravity 插件薄壳与打包脚本
-    ├── codex/mica/                 # Codex 插件薄壳与打包脚本
-    ├── qwenwork/
-    │   ├── mica-connector/         # 千问办公连接器薄壳与打包脚本
-    │   └── mica-skill/             # 千问办公技能市场薄壳与打包脚本
-    └── workbuddy/
-        ├── mica/                   # WorkBuddy 连接器薄壳与打包脚本
-        ├── mica-skill/             # WorkBuddy 技能市场薄壳与打包脚本
-        └── mica-expert/            # WorkBuddy 专家薄壳与打包脚本
+├── assets/brand/                  # 公共图标
+├── tools/                         # 构建、版本管理与校验
+├── tests/                         # 安装结构与发布回归测试
+└── distributions/                 # 平台配置与接入说明
+    ├── antigravity/plugin/
+    ├── codex/plugin/
+    ├── qwenwork/{connector,skill}/
+    └── workbuddy/{connector,expert,skill}/
 ```
 
 ## 开源许可
 
 [MIT](LICENSE) © 2026 科秒智创（杭州）科技有限公司
+
+[隐私政策](https://mica.krmeow.com/privacy)
