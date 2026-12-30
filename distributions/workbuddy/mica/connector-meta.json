@@ -2,13 +2,13 @@
   "name": "米卡",
   "name_zh": "米卡",
   "name_en": "Mica",
-  "description": "通过 MCP 管理微信公众号：传图、AI 生图、多主题排版建草稿与发布。官网与配置教程：https://mica.krmeow.com",
-  "description_zh": "通过 MCP 管理微信公众号：传图、AI 生图、多主题排版建草稿与发布。官网与配置教程：https://mica.krmeow.com",
-  "description_en": "Manage WeChat Official Accounts via MCP: image upload, AI images, themed drafts, and publishing. Website: https://mica.krmeow.com",
+  "description": "让 AI 帮你写微信公众号文章：自动生成封面和配图、排版，一键存进公众号草稿箱。只建草稿，发布由你确认，绝不擅自群发。官网：https://mica.krmeow.com",
+  "description_zh": "让 AI 帮你写微信公众号文章：自动生成封面和配图、排版，一键存进公众号草稿箱。只建草稿，发布由你确认，绝不擅自群发。官网：https://mica.krmeow.com",
+  "description_en": "Let AI write your WeChat Official Account articles: auto-generated covers and illustrations, formatting, and one-click saving to the draft box. Drafts only — you confirm before publishing. Website: https://mica.krmeow.com",
   "source": "mica",
   "type": "mcp",
   "auth_mode": "server-side",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minWorkbuddyVersion": "4.24.0",
   "server_auth": {
     "auth_type": "mcp_oauth",
@@ -20,13 +20,13 @@
     }
   },
   "examples_zh": [
-    "把这篇 Markdown 文章用深蓝主题排版，存进公众号草稿箱",
-    "先帮我生成一张横版封面图，再把正文里的图片上传并创建草稿",
-    "列出最近的公众号草稿，并帮我修改指定草稿的标题和摘要"
+    "帮我写一篇公众号文章，配好封面图和插图，存进草稿箱",
+    "把这篇文章排版好，生成一张封面图，一起存进公众号草稿箱",
+    "列出我公众号最近的草稿，帮我改一下标题"
   ],
   "examples_en": [
-    "Format this Markdown article with the ocean theme and save it to WeChat drafts",
-    "Generate a landscape cover image, upload article images, and create a draft",
-    "List recent WeChat drafts and update the title and digest of a draft"
+    "Write a WeChat article for me with a cover and illustrations, and save it to drafts",
+    "Format this article, generate a cover image, and save it to my Official Account drafts",
+    "List my recent Official Account drafts and help me change a title"
   ]
 }
