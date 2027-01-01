@@ -83,7 +83,7 @@ jobs:
         run: |
           ls -lh dist/*.zip
           cat > release-notes.md <<EOF
-          米卡Mica公众号AI助手全平台插件、连接器与 Skill 聚合发布包（$TAG）。官网：[https://mica.krmeow.com](https://mica.krmeow.com)
+          米卡Mica微信公众号AI助手全平台插件、连接器与 Skill 聚合发布包（$TAG）。官网：[https://mica.krmeow.com](https://mica.krmeow.com)
 
           远程 MCP 服务地址：\`https://mica-api.krmeow.com/mcp\` · 主体：科秒智创（杭州）科技有限公司
 

@@ -11,13 +11,13 @@ MCP_URL = "https://mica-api.krmeow.com/mcp"
 HOME = "https://mica.krmeow.com"
 COMPANY = "科秒智创（杭州）科技有限公司"
 DISPLAY_NAME = "米卡"
-PRODUCT_NAME = "米卡Mica公众号AI助手"
+PRODUCT_NAME = "米卡Mica微信公众号AI助手"
 DESC_FULL = (
-    "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手："
+    "米卡Mica微信公众号AI助手是面向创作者与团队的微信公众号 AI 助手："
     "让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com"
 )
 DESC_SHORT = (
-    "米卡Mica公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com"
+    "米卡Mica微信公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com"
 )
 DESC_EN = (
     "Mica is an AI assistant for WeChat Official Accounts: "

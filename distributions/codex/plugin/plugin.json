@@ -1,7 +1,7 @@
 {
   "name": "mica",
   "version": "1.2.3",
-  "description": "米卡Mica公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com",
+  "description": "米卡Mica微信公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com",
   "author": {
     "name": "科秒智创（杭州）科技有限公司",
     "url": "https://krmeow.com"
@@ -14,8 +14,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "米卡",
-    "shortDescription": "米卡Mica公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com",
-    "longDescription": "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com 授权米卡后可预览排版主题、上传图片和保存草稿，确认定稿后可提交发布并查询结果。",
+    "shortDescription": "米卡Mica微信公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com",
+    "longDescription": "米卡Mica微信公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com 授权米卡后可预览排版主题、上传图片和保存草稿，确认定稿后可提交发布并查询结果。",
     "developerName": "科秒智创（杭州）科技有限公司",
     "category": "Productivity",
     "websiteURL": "https://mica.krmeow.com",

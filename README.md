@@ -1,8 +1,8 @@
-# 米卡Mica公众号AI助手
+# 米卡Mica微信公众号AI助手
 
 Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com
 
-Official WeChat Official Account publishing skill and multi-platform distribution bundles for [米卡Mica公众号AI助手](https://mica.krmeow.com), maintained by **科秒智创（杭州）科技有限公司**.
+Official WeChat Official Account publishing skill and multi-platform distribution bundles for [米卡Mica微信公众号AI助手](https://mica.krmeow.com), maintained by **科秒智创（杭州）科技有限公司**.
 
 **简体中文** 说明见 [README.zh-CN.md](README.zh-CN.md)。
 
