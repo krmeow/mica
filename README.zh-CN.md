@@ -16,7 +16,7 @@ npx skills add krmeow/mica --skill mica-gzh
 
 ### Codex / ChatGPT 桌面端插件市场（推荐，一键安装）
 
-在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica`，添加后一键安装 **米卡Mica公众号AI助手**；或用 CLI：
+在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica`，添加后一键安装 **米卡**；或用 CLI：
 
 ```bash
 codex plugin marketplace add krmeow/mica

@@ -18,7 +18,7 @@ Add `-g` to install globally.
 
 ### Codex / ChatGPT Desktop Plugin Marketplace (1-click)
 
-Add marketplace `krmeow/mica`, then install **米卡Mica公众号AI助手**:
+Add marketplace `krmeow/mica`, then install **米卡**:
 
 ```bash
 codex plugin marketplace add krmeow/mica

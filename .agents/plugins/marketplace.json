@@ -1,6 +1,6 @@
 {
   "name": "krmeow-mica",
-  "interface": { "displayName": "米卡Mica公众号AI助手" },
+  "interface": { "displayName": "米卡" },
   "plugins": [
     {
       "name": "mica",

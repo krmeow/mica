@@ -10,6 +10,7 @@ DIST = ROOT / "dist"
 MCP_URL = "https://mica-api.krmeow.com/mcp"
 HOME = "https://mica.krmeow.com"
 COMPANY = "科秒智创（杭州）科技有限公司"
+DISPLAY_NAME = "米卡"
 PRODUCT_NAME = "米卡Mica公众号AI助手"
 DESC_FULL = (
     "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手："

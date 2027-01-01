@@ -1,6 +1,6 @@
 {
-  "name": "米卡Mica公众号AI助手",
-  "name_zh": "米卡Mica公众号AI助手",
+  "name": "米卡",
+  "name_zh": "米卡",
   "name_en": "Mica",
   "description": "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com",
   "description_zh": "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com",
@@ -8,7 +8,7 @@
   "source": "mica",
   "type": "mcp",
   "auth_mode": "server-side",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minWorkbuddyVersion": "4.24.0",
   "server_auth": {
     "auth_type": "mcp_oauth",

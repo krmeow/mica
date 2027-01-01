@@ -5,7 +5,7 @@ import re
 
 import yaml
 
-from .resources import COMPANY, DESC_EN, DESC_FULL, DESC_SHORT, HOME, MCP_URL, PRODUCT_NAME, ROOT, SOURCE
+from .resources import COMPANY, DESC_EN, DESC_FULL, DESC_SHORT, DISPLAY_NAME, HOME, MCP_URL, PRODUCT_NAME, ROOT, SOURCE
 
 SKILL = SOURCE / "SKILL.md"
 CLAUDE = ROOT / ".claude-plugin/plugin.json"
@@ -134,8 +134,8 @@ def validate_metadata():
         qwen["display_name_cn"],
         qwen_market["display_name"],
     ]
-    if any(name != PRODUCT_NAME for name in display_names):
-        raise ValueError(f"Display name must be {PRODUCT_NAME}")
+    if any(name != DISPLAY_NAME for name in display_names):
+        raise ValueError(f"Display name must be {DISPLAY_NAME}")
     for path in DISTRIBUTIONS.glob("*/*/README.md"):
         if HOME not in path.read_text(encoding="utf-8"):
             raise ValueError(f"Missing {HOME} in {path}")

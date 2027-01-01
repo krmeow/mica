@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica
-  version: "1.2.1"
+  version: "1.2.2"
   homepage: https://mica.krmeow.com
 ---
 

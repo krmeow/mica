@@ -1,5 +1,5 @@
 name: mica-wechat-publisher
-display_name: 米卡Mica公众号AI助手
+display_name: 米卡
 display_name_en: Mica for WeChat
 description_zh: "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com"
 description_en: "Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com"

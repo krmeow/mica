@@ -3,7 +3,7 @@ name: mica-wechat-expert
 description: "Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com"
 displayName:
   en: Mica
-  zh: 米卡Mica公众号AI助手
+  zh: 米卡
 profession:
   en: WeChat Official Account Editor & Publisher
   zh: 微信公众号内容主笔与排版专家
