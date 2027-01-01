@@ -1,6 +1,8 @@
-# Mica
+# 米卡Mica公众号AI助手
 
-Official WeChat Official Account publishing skill and multi-platform distribution bundles for [米卡 (Mica)](https://mica.krmeow.com), maintained by **科秒智创（杭州）科技有限公司**.
+Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com
+
+Official WeChat Official Account publishing skill and multi-platform distribution bundles for [米卡Mica公众号AI助手](https://mica.krmeow.com), maintained by **科秒智创（杭州）科技有限公司**.
 
 **简体中文** 说明见 [README.zh-CN.md](README.zh-CN.md)。
 
@@ -16,7 +18,7 @@ Add `-g` to install globally.
 
 ### Codex / ChatGPT Desktop Plugin Marketplace (1-click)
 
-Add marketplace `krmeow/mica`, then install **米卡 Mica**:
+Add marketplace `krmeow/mica`, then install **米卡Mica公众号AI助手**:
 
 ```bash
 codex plugin marketplace add krmeow/mica

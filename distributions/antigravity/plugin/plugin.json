@@ -1,8 +1,8 @@
 {
   "name": "mica",
-  "displayName": "米卡 Mica",
-  "version": "1.2.0",
-  "description": "用米卡（Mica）把文章发进微信公众号：传图、AI 生图、多主题排版、建草稿，经你确认后发布并回查状态。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com",
+  "displayName": "米卡Mica公众号AI助手",
+  "version": "1.2.1",
+  "description": "米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "列出我在米卡绑定的公众号和排版主题预览链接",

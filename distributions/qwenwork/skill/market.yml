@@ -1,5 +1,5 @@
 name: mica-wechat-publisher
-display_name: 米卡公众号助手
-description: 用米卡（Mica）创作并管理微信公众号草稿的完整流程：接入、写作、排版、传图与 AI 生图、创建及修改草稿箱文章。用户说「写公众号」「排版公众号」「推草稿」，或要求起标题、排版公众号 HTML 时使用。使用前请前往米卡官网绑定公众号：https://mica.krmeow.com
+display_name: 米卡Mica公众号AI助手
+description: 米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com
 author: 科秒智创（杭州）科技有限公司
 initial_prompt: 把这份内容整理成微信公众号文章，先给出 3 个标题候选和提纲；排版后检查摘要、图片与外链，仅在连接并授权「米卡」连接器且经我确认后保存至公众号草稿箱。

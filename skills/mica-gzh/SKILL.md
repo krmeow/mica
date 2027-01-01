@@ -1,11 +1,11 @@
 ---
 name: mica-gzh
-description: 用米卡（Mica）把文章发进微信公众号：传图、AI 生图、排版、建草稿、用户确认后发布并回查状态。用户明确要发公众号、推草稿、发布到微信公众号，或要用米卡排版发布时使用；只写文章、起标题、不涉及发布时不要用。使用前在米卡官网绑定公众号：https://mica.krmeow.com
+description: 米卡Mica公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com 。用户明确要发公众号、推草稿、发布到微信公众号，或要用米卡排版发布时使用；只写文章、起标题、不涉及发布时不要用。
 license: MIT
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
   author: mica
-  version: "1.2.0"
+  version: "1.2.1"
   homepage: https://mica.krmeow.com
 ---
 

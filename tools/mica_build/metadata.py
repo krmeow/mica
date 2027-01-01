@@ -5,7 +5,7 @@ import re
 
 import yaml
 
-from .resources import COMPANY, HOME, MCP_URL, ROOT, SOURCE
+from .resources import COMPANY, DESC_EN, DESC_FULL, DESC_SHORT, HOME, MCP_URL, PRODUCT_NAME, ROOT, SOURCE
 
 SKILL = SOURCE / "SKILL.md"
 CLAUDE = ROOT / ".claude-plugin/plugin.json"
@@ -94,6 +94,48 @@ def validate_metadata():
     ]
     if any(HOME not in text for text in descriptions):
         raise ValueError(f"Missing {HOME} in public description")
+    zh_descriptions = [
+        skill["description"],
+        claude["description"],
+        catalog["metadata"]["description"],
+        entry["description"],
+        manifests["codex/plugin"]["description"],
+        codex["shortDescription"],
+        codex["longDescription"],
+        manifests["antigravity/plugin"]["description"],
+        wb["description"],
+        wb["description_zh"],
+        wb_market["description_zh"],
+        qwen["description"],
+        qwen_market["description"],
+    ]
+    if any(not text.startswith((DESC_FULL, DESC_SHORT)) for text in zh_descriptions):
+        raise ValueError(f"Chinese description must start with canonical copy for {PRODUCT_NAME}")
+    # WorkBuddy expert card description is capped at 40-50 chars.
+    if not expert["displayDescription"]["zh"].startswith(f"{PRODUCT_NAME}："):
+        raise ValueError(f"WorkBuddy expert displayDescription.zh must start with {PRODUCT_NAME}：")
+    en_descriptions = [
+        wb["description_en"],
+        expert["description"],
+        expert["displayDescription"]["en"],
+        agent["description"],
+        wb_market["description_en"],
+    ]
+    if any(not text.startswith(DESC_EN) for text in en_descriptions):
+        raise ValueError("English description must start with canonical copy")
+    display_names = [
+        codex["displayName"],
+        manifests["antigravity/plugin"]["displayName"],
+        wb["name"],
+        wb["name_zh"],
+        expert["displayName"]["zh"],
+        agent["displayName"]["zh"],
+        wb_market["display_name"],
+        qwen["display_name_cn"],
+        qwen_market["display_name"],
+    ]
+    if any(name != PRODUCT_NAME for name in display_names):
+        raise ValueError(f"Display name must be {PRODUCT_NAME}")
     for path in DISTRIBUTIONS.glob("*/*/README.md"):
         if HOME not in path.read_text(encoding="utf-8"):
             raise ValueError(f"Missing {HOME} in {path}")

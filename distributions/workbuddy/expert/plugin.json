@@ -1,7 +1,7 @@
 {
   "name": "mica-wechat-expert",
-  "version": "1.2.0",
-  "description": "Writes, formats, illustrates, manages drafts, and publishes official account articles via Mica MCP with human confirmation. Website: https://mica.krmeow.com",
+  "version": "1.2.1",
+  "description": "Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com",
   "author": {
     "name": "科秒智创（杭州）科技有限公司",
     "email": "support@krmeow.com"
@@ -18,15 +18,15 @@
   "agentName": "mica-wechat-expert",
   "displayName": {
     "en": "Mica",
-    "zh": "米卡"
+    "zh": "米卡Mica公众号AI助手"
   },
   "profession": {
     "en": "Editorial Writer & Article Layout Expert",
     "zh": "公众号内容主笔与排版专家"
   },
   "displayDescription": {
-    "en": "Turns topics or Markdown drafts into polished article layouts with images, drafts, and confirmed publishing via Mica. Website: https://mica.krmeow.com",
-    "zh": "公众号撰稿、排版、配图、草稿与确认发布专家。官网：https://mica.krmeow.com"
+    "en": "Mica is an AI assistant for WeChat Official Accounts: it writes articles, generates images, formats layout, and saves drafts to your Official Account. https://mica.krmeow.com",
+    "zh": "米卡Mica公众号AI助手：写稿配图排版存草稿。https://mica.krmeow.com"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "06-ContentCreative",

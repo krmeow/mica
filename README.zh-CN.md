@@ -1,6 +1,8 @@
-# Mica（米卡官方公众号技能与插件）
+# 米卡Mica公众号AI助手
 
-[米卡（Mica）](https://mica.krmeow.com) 官方微信公众号写作、排版、传图、AI 生图、草稿与发布 Skill 及多平台分发仓库，由 **科秒智创（杭州）科技有限公司** 维护。
+米卡Mica公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com
+
+官方微信公众号写作、排版、传图、AI 生图、草稿与发布 Skill 及多平台分发仓库，由 **科秒智创（杭州）科技有限公司** 维护。
 
 ## 安装
 
@@ -14,7 +16,7 @@ npx skills add krmeow/mica --skill mica-gzh
 
 ### Codex / ChatGPT 桌面端插件市场（推荐，一键安装）
 
-在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica`，添加后一键安装 **米卡 Mica**；或用 CLI：
+在「插件 → 添加 → 添加插件市场」里直接填 `krmeow/mica`，添加后一键安装 **米卡Mica公众号AI助手**；或用 CLI：
 
 ```bash
 codex plugin marketplace add krmeow/mica

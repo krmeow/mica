@@ -85,7 +85,7 @@ uv run pytest -q
 
 - `tools/build.py` 支持 `all`、平台名及矩阵中的 `平台/类型`。每次只替换所选产物的 ZIP。原有 `distributions/*/mica*/build.py` 和 WorkBuddy 的 `build.sh` 继续可用，均通过 uv 调用统一入口。
 - `plugins/mica/` 是提交到 Git 的 Codex 安装副本。修改共享 Skill、Codex 配置、图标、许可证或打包逻辑后，执行 `uv run distributions/codex/mica/build.py --sync-repo --check-repo` 并审查副本差异。CI 只校验，发现不同步时失败。
-- `tools/validate.py` 检查市场入口、版本、官网、主体、MCP 端点和 Codex 副本。所有对外简介和分发说明都应包含 https://mica.krmeow.com ，主体为科秒智创（杭州）科技有限公司，远程 MCP 端点为 `https://mica-api.krmeow.com/mcp`。
+- `tools/validate.py` 检查市场入口、版本、官网、主体、标准名称与首句、MCP 端点和 Codex 副本。所有对外简介和分发说明都应包含 https://mica.krmeow.com ，主体为科秒智创（杭州）科技有限公司，远程 MCP 端点为 `https://mica-api.krmeow.com/mcp`。
 - `tests/` 在临时仓库中运行全部旧命令和新命令，核对各平台包结构，并测试版本更新与 Tag 校验。
 
 ### 版本管理
