@@ -6,12 +6,12 @@
   },
   "metadata": {
     "description": "米卡Mica微信公众号AI助手：让 AI 写微信公众号文章，自动配图排版，一键存进草稿箱。官网 https://mica.krmeow.com",
-    "version": "1.2.3"
+    "version": "1.2.4"
   },
   "plugins": [
     {
       "name": "mica-gzh",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "description": "米卡Mica微信公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com 附原稿/HTML 预检脚本与排查手册。",
       "source": "./",
       "strict": true,

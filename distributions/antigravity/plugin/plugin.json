@@ -1,7 +1,7 @@
 {
   "name": "mica",
   "displayName": "米卡",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "米卡Mica微信公众号AI助手是面向创作者与团队的微信公众号 AI 助手：让 AI 写文章、自动生成配图并排版，一键存进公众号草稿箱，发布由你确认。官网：https://mica.krmeow.com",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
